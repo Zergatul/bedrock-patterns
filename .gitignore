@@ -1,0 +1,8 @@
+.vs/
+*.user
+bedrock-patterns/
+Debug/
+Release/
+x64/
+
+log.txt
