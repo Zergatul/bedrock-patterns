@@ -87,7 +87,7 @@ int main(int argc, char* argv[])
     string pattern_file_path = "pattern.txt";
     int batch_size = 65536;
     int z = -30000000;
-    cl_long curr_seed = 0;
+    cl_long current_seed = 0;
 
     for (int i = 1; i < argc; i++)
     {
@@ -116,7 +116,7 @@ int main(int argc, char* argv[])
             }
             if (key == "seed")
             {
-                curr_seed = stoll(value);
+                current_seed = stoll(value);
             }
         }
     }
@@ -126,7 +126,7 @@ int main(int argc, char* argv[])
     cout << "\t" << "Pattern file: " << pattern_file_path << endl;
     cout << "\t" << "Batch size: " << batch_size << endl;
     cout << "\t" << "Start from Z: " << z << endl;
-    cout << "\t" << "Seed: " << curr_seed << endl;
+    cout << "\t" << "Seed: " << current_seed << endl;
 
     ofstream logfile(log_file_path, ios::app);
     if (!logfile)
@@ -205,8 +205,8 @@ int main(int argc, char* argv[])
     }
 
     string ignored;
-    cout << "Press <Enter> to continue...";
-    cin >> ignored;
+    cout << "Press <Enter> to continue... " << endl;
+    cin.get();
 
     if (StopRequested)
     {
@@ -268,10 +268,6 @@ int main(int argc, char* argv[])
 
     cl_mem out_count_buf = clCreateBuffer(context, CL_MEM_READ_WRITE, sizeof(cl_int), nullptr, &status);
     if (status != CL_SUCCESS) { cerr << "clCreateBuffer flag failed: " << status << "\n"; return 1; }
-
-    // 6) Launch loop (chunked scan)
-    const size_t globalSize = 1 << 0;
-    cl_long current_seed = 0;                 // your initial argument
 
     // init count = 0
     cl_int zero = 0;
